@@ -60,11 +60,11 @@ class NativeEngine(val sampleRate: Int, maxBlock: Int = 1024, decks: Int = 2) : 
         init { System.loadLibrary("soundboard") }
         @JvmStatic external fun nativeCreate(sampleRate: Int, maxBlock: Int, decks: Int): Long
         @JvmStatic external fun nativeDestroy(handle: Long)
-        @JvmStatic external fun nativeStart(live(): Long, topology: Int, masterDevice: Int, masterChannels: Int, cueDevice: Int): Int
-        @JvmStatic external fun nativeApplyLayout(live(): Long, topology: Int, channels: IntArray, masterDelay: Int, cueDelay: Int)
-        @JvmStatic external fun nativeStop(live(): Long)
-        @JvmStatic external fun nativeStatus(live(): Long): FloatArray
-        @JvmStatic external fun nativeLoadPcm(live(): Long, deck: Int, pcm: FloatArray, channels: Int, sampleRate: Int, analyze: Boolean)
-        @JvmStatic external fun nativeCommand(live(): Long, op: Int, deck: Int, value: Float)
+        @JvmStatic external fun nativeStart(handle: Long, topology: Int, masterDevice: Int, masterChannels: Int, cueDevice: Int): Int
+        @JvmStatic external fun nativeApplyLayout(handle: Long, topology: Int, channels: IntArray, masterDelay: Int, cueDelay: Int)
+        @JvmStatic external fun nativeStop(handle: Long)
+        @JvmStatic external fun nativeStatus(handle: Long): FloatArray
+        @JvmStatic external fun nativeLoadPcm(handle: Long, deck: Int, pcm: FloatArray, channels: Int, sampleRate: Int, analyze: Boolean)
+        @JvmStatic external fun nativeCommand(handle: Long, op: Int, deck: Int, value: Float)
     }
 }
