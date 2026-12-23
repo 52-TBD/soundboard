@@ -35,8 +35,8 @@ Soundboard/
 ├── .archives/        removed files kept with a reason; audit reports
 ├── docs/             overview, architecture, guides, decisions (ADRs), research
 ├── deploy/           Dockerfile and compose for the engine build and the docs site
-├── public/           the docs site, design kit, system graph and llm.txt (generated)
-├── index.html        the resource page: run, read, see, get the source (generated)
+├── public/           the docs site, design kit, system graph and llms.txt (generated)
+├── index.html        redirects to public/index.html (generated)
 ├── Makefile          setup · dev · build · test · validate · up · down · site · dist
 ├── tools/            site generator, checks, screenshots, dist
 ├── engine/           Soundboard Engine: C++17 core, C API, tests, routing prototype
@@ -60,7 +60,7 @@ Soundboard/
 | Guides | [docs/guides/](docs/guides/) |
 | Decisions | [docs/decisions/](docs/decisions/) |
 | Docs site | [public/index.html](public/index.html) (open from disk, or `make site-serve`) |
-| Agents | [AGENTS.md](AGENTS.md) · [public/llm.txt](public/llm.txt) |
+| Agents | [AGENTS.md](AGENTS.md) · [public/llms.txt](public/llms.txt) |
 | API, SDK, CLI, MCP | None in 0.1.0. The engine's C API is [engine/include/soundboard/sbe.h](engine/include/soundboard/sbe.h) |
 | Roadmap · Changelog | [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) |
 | Security | [SECURITY.md](SECURITY.md) |

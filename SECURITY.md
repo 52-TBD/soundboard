@@ -2,7 +2,7 @@
 
 Report a vulnerability privately through GitHub: open the repository's **Security** tab and choose
 **Report a vulnerability**, or go to
-<https://github.com/aidenlive/Soundboard/security/advisories/new>. Do not open a public issue.
+<https://github.com/stationapps/soundboard/security/advisories/new>. Do not open a public issue.
 
 Include the platform and version, steps to reproduce, and what an attacker gains.
 
