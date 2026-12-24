@@ -13,3 +13,4 @@ One record per decision, numbered in order. Status is Accepted, Superseded or Re
 | [0007](0007-library-and-sessions.md) | One shared library; named sessions; imports copied in | Accepted |
 | [0008](0008-vinyl-platter.md) | A vinyl platter model in the engine | Accepted |
 | [0009](0009-visualizer-and-second-screen.md) | Visualizer from the master tap, on its own screen | Accepted |
+| [0010](0010-mit-licence.md) | License Soundboard under MIT | Accepted |
