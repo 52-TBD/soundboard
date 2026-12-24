@@ -2,6 +2,13 @@
 
 Versions follow semver. The top entry matches `version` in `station.json` and the latest git tag.
 
+## Unreleased
+
+### Changed
+
+- Soundboard is under the MIT licence; it was proprietary. Third-party licences are listed in
+  `THIRD-PARTY-NOTICES.md` (ADR 0010).
+
 ## 0.2.1 · 2026-11-07
 
 ### Fixed

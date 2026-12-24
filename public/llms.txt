@@ -36,6 +36,7 @@ Paths are relative to this file.
 - docs/decisions/0007-library-and-sessions.html
 - docs/decisions/0008-vinyl-platter.html
 - docs/decisions/0009-visualizer-and-second-screen.html
+- docs/decisions/0010-mit-licence.html
 - docs/project/agents.html
 - docs/project/status.html
 - docs/project/roadmap.html

@@ -26,7 +26,7 @@ Soundboard/
 ├── AGENTS.md         for an agent: what to read, run, and never do
 ├── ROADMAP.md        what is next, by version
 ├── CHANGELOG.md      what changed, by version
-├── LICENSE           all rights reserved; third-party licences listed
+├── LICENSE           MIT; fonts and Oboe in THIRD-PARTY-NOTICES.md
 ├── SECURITY.md       how to report a vulnerability
 ├── CONTRIBUTORS.md   who, and how to join
 ├── station.json      the manifest
