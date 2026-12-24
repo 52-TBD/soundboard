@@ -1,6 +1,7 @@
 # Job 001 · audio foundation
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

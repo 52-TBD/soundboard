@@ -1,6 +1,7 @@
 # Job 008 · library persistence
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

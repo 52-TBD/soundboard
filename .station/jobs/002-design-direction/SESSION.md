@@ -1,6 +1,7 @@
 # Job 002 · design direction
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

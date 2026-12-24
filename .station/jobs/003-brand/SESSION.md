@@ -1,6 +1,7 @@
 # Job 003 · brand
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

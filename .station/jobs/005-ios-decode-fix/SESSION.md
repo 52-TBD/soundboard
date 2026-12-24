@@ -1,6 +1,7 @@
 # Job 005 · ios decode fix
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 
