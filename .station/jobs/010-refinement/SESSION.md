@@ -1,6 +1,7 @@
 # Job 010 · refinement
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

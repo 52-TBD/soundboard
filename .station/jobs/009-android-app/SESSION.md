@@ -1,6 +1,7 @@
 # Job 009 · android app
 
 Status: PLANNED
+Owner: Nathan
 
 ## Objective
 

@@ -1,6 +1,7 @@
 # Job 004 · apple app
 
 Status: DONE
+Owner: Nathan
 
 ## Objective
 

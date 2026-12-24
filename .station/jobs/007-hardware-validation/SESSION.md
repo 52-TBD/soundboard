@@ -1,6 +1,7 @@
 # Job 007 · hardware validation
 
 Status: PLANNED
+Owner: Nathan
 
 ## Objective
 
