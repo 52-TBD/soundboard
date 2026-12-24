@@ -746,7 +746,12 @@ TEST(render_cost_budget) {
     run(e, cap, seconds);
     const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     INFO("4 decks + preview + FX: %.2f%% of one core (real-time factor %.0fx)\n", elapsed / seconds * 100.0, seconds / elapsed);
-    CHECK(elapsed / seconds < 0.25);  // generous: debug builds on CI must still pass
+#if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
+    const double budget = 1.0;   // sanitizers slow the code several times over; it must still keep up with real time
+#else
+    const double budget = 0.25;  // generous: debug builds on CI must still pass
+#endif
+    CHECK(elapsed / seconds < budget);
 }
 
 int main(int argc, char** argv) {

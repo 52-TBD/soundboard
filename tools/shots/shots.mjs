@@ -4,7 +4,7 @@
 //   node tools/shots/shots.mjs            docs/screenshot.png (landing, dark, 1440 wide)
 //                                         + dist/shots/<page>-<width>-<scheme>.png for review
 //
-// Pages: landing, docs overview, design kit, system graph, root resource page.
+// Pages: landing, docs overview, design kit, system graph.
 // Widths 390 (phone) and 1440 (desktop); schemes dark and light.
 // Set CHROME to a Chrome or Chromium binary if it is not on PATH.
 
@@ -20,7 +20,7 @@ const which = (b) => { try { execFileSync(b, ["--version"], { stdio: "ignore" })
 const chrome = candidates.find(which);
 if (!chrome) { console.error("shots: no Chrome found; set CHROME=/path/to/chrome"); process.exit(1); }
 
-const pages = { landing: "public/index.html", docs: "public/docs/index.html", design: "public/design/index.html", system: "public/system/index.html", resource: "index.html" };
+const pages = { landing: "public/index.html", docs: "public/docs/index.html", design: "public/design/index.html", system: "public/system/index.html" };
 const shot = (file, out, width, height, scheme) => {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const args = ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", `--window-size=${width},${height}`,

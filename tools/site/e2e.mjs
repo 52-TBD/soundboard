@@ -39,7 +39,7 @@ const which = (b) => { try { execFileSync(b, ["--version"], { stdio: "ignore" })
 const chrome = [process.env.CHROME, "google-chrome", "chromium", "chromium-browser", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].filter(Boolean).find(which);
 let rendered = 0;
 if (chrome) {
-  for (const rel of ["index.html", "public/index.html", "public/docs/index.html", "public/design/index.html", "public/system/index.html"]) {
+  for (const rel of ["public/index.html", "public/docs/index.html", "public/design/index.html", "public/system/index.html"]) {
     const dom = execFileSync(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--dump-dom", pathToFileURL(path.join(ROOT, rel)).href], { encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "ignore"] });
     if (!/<main|<article/.test(dom) || !/<footer/.test(dom)) errors.push(`${rel}: did not render main and footer in Chrome`);
     rendered++;

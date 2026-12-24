@@ -1,6 +1,6 @@
 # Status
 
-Version 0.2.1 · draft · 2026-11-07
+Version 0.2.1 · active · 2026-11-07
 
 ## What passes
 

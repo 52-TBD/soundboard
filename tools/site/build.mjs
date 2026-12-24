@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Builds the public surface and the root resource page. No dependencies; deterministic.
+// Builds the public surface and the root redirect. No dependencies; deterministic.
 //
 //   node tools/site/build.mjs           write public/ and index.html
 //   node tools/site/build.mjs --check   exit 1 if anything would change
 //
 // Inputs: station.json, CHANGELOG.md, AGENTS.md, docs/**, root Markdown files, .station/STATUS.md,
 // engine/include/soundboard/sbe.h, public/design/tokens.json, tools/site/data/*.json, brand/, fonts.
-// Writes: public/docs/**, public/design/index.html, public/system/index.html, public/llm.txt,
+// Writes: public/docs/**, public/design/index.html, public/system/index.html, public/llms.txt,
 // public/assets/ (fonts, marks), the marked regions of public/index.html, and index.html.
 
 import fs from "node:fs";
@@ -93,7 +93,7 @@ function markPicture(r, cls, alt = "") {
 
 function header(out, current) {
   const r = up(out);
-  const links = [["docs/index.html", "Docs", "docs"], ["design/index.html", "Design", "design"], ["system/index.html", "System", "system"], ["llm.txt", "llm.txt", "llm"]];
+  const links = [["docs/index.html", "Docs", "docs"], ["design/index.html", "Design", "design"], ["system/index.html", "System", "system"], ["llms.txt", "llms.txt", "llm"]];
   return `<header class="site-header"><div class="frame bar">
 <a class="brand" href="${r}index.html">${markPicture(r, "mark")}<span>${esc(NAME)}</span></a>
 <nav class="top-nav" aria-label="Site">${links.map(([href, label, key]) => `<a href="${r}${href}"${key === current ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
@@ -109,7 +109,7 @@ function footer(out) {
 ${col("Docs", [["docs/index.html", "Overview"], ["docs/guides/local-development.html", "Local development"], ["docs/architecture.html", "Architecture"], ["docs/decisions/index.html", "Decisions"]])}
 ${col("Design", [["design/index.html", "Design kit"], ["design/DESIGN.md", "DESIGN.md"], ["system/index.html", "System graph"], ["docs/brand.html", "Brand"]])}
 ${col("Project", [["docs/project/roadmap.html", "Roadmap"], ["docs/project/changelog.html", "Changelog"], ["docs/project/security.html", "Security"], ["docs/project/contributors.html", "Contributors"]])}
-${col("Agents", [["llm.txt", "llm.txt"], ["docs/project/agents.html", "AGENTS.md"], ["docs/project/status.html", "Status"]])}
+${col("Agents", [["llms.txt", "llms.txt"], ["docs/project/agents.html", "AGENTS.md"], ["docs/project/status.html", "Status"]])}
 </div>
 <p class="legal">© ${YEAR} · ${esc(NAME)} · ${VERSION} · ${LICENSE}</p>
 </div></footer>`;
@@ -319,7 +319,7 @@ ${list}
 }
 outputs.set("public/system/index.html", systemGraph());
 
-// --------------------------------------------------------------------------- llm.txt
+// --------------------------------------------------------------------------- llms.txt
 
 function section(md, heading) {
   const m = md.match(new RegExp(`^## ${heading}\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, "m"));
@@ -328,7 +328,7 @@ function section(md, heading) {
 
 function llm() {
   const agents = read("AGENTS.md");
-  const allPages = ["index.html", ...PAGES.map((p) => p.out), "design/index.html", "design/DESIGN.md", "design/tokens.css", "design/tokens.json", "design/overrides.json", "design/system.json", "system/index.html", "llm.txt"];
+  const allPages = ["index.html", ...PAGES.map((p) => p.out), "design/index.html", "design/DESIGN.md", "design/tokens.css", "design/tokens.json", "design/overrides.json", "design/system.json", "system/index.html", "llms.txt"];
   return `# ${NAME}
 
 > ${manifest.purpose}
@@ -372,7 +372,7 @@ None. ${NAME} ${VERSION} has no HTTP API. The engine's C API is documented at do
     return pg ? `](${pg.out})` : `](${href})`;
   });
 }
-outputs.set("public/llm.txt", llm());
+outputs.set("public/llms.txt", llm());
 
 // --------------------------------------------------------------------------- landing (hand-written regions)
 
@@ -420,60 +420,14 @@ outputs.set("public/index.html", fillRegions(landingSrc, "public/index.html", {
   "showcase-tv": `<figure class="device device-tv" data-theme="oled">${tvVisualizer()}</figure>`,
 }));
 
-// --------------------------------------------------------------------------- root resource page
+// --------------------------------------------------------------------------- root redirect
 
-function resourcePage() {
-  const P = "public/";
-  const row = (n, title, items) => `<li class="res-row"><span class="res-n">${n}</span><div><h2>${title}</h2><p class="res-links">${items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</p></div></li>`;
-  const mcp = JSON.stringify({ mcpServers: { soundboard: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/Soundboard"] } } }, null, 2);
-  return `<!DOCTYPE html>
+outputs.set("index.html", `<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>${esc(NAME)}</title>
 <!-- ${GEN} -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get ${esc(NAME)}</title>
-<meta name="description" content="${esc(manifest.purpose)}">
-<link rel="icon" href="${P}assets/app-icon.png">
-<link rel="stylesheet" href="${P}design/tokens.css">
-<link rel="stylesheet" href="${P}assets/site.css">
-</head>
-<body class="resource">
-<main class="frame page" id="main">
-<p class="eyebrow">${markPicture(P, "mark")} ${esc(NAME)}</p>
-<h1>Get ${esc(NAME)}</h1>
-<p class="lead">${esc(manifest.purpose)}</p>
-<p class="meta">Version ${VERSION} · released ${RELEASED} · ${LICENSE} · requires macOS 14 and Xcode 15 for the apps, CMake 3.16 for the engine, Node 20 and Python 3 for the checks</p>
-<ol class="res-rows">
-${row("01", "Run it", [["docs/guides/local-development.md", "Local development"], [`${P}docs/guides/local-development.html`, "Guide (site)"], ["docs/guides/dev-logins.md", "Dev logins"], ["http://localhost:8052/", "localhost:8052 (make up)"]])}
-${row("02", "Read the docs", [[`${P}docs/index.html`, "Docs"], [`${P}llm.txt`, "llm.txt"]])}
-${row("03", "See it", [[`${P}index.html`, "Landing page"], [`${P}design/index.html`, "Design kit"], [`${P}system/index.html`, "System graph"]])}
-${row("04", "Get the source", [["README.md", "README"], ["CHANGELOG.md", "CHANGELOG"], ["AGENTS.md", "AGENTS.md"], [`dist/${manifest.id}-${VERSION}.zip`, `dist/${manifest.id}-${VERSION}.zip (make dist)`]])}
-</ol>
-<h2>Commands</h2>
-<pre><code>make setup        # check the toolchain; generate the Xcode project
-make dev          # open the Xcode project (macOS) or serve the docs site
-make up           # serve the docs site in Docker at localhost:8052; make down stops it
-make validate     # every check, then the tests
-make e2e          # open every site page; check links, assets and anchors
-make site-serve   # serve public/ at localhost:8052 without Docker
-make dist         # dist/${manifest.id}-${VERSION}.zip and .sha256 from tracked files</code></pre>
-<h2>Connect an agent</h2>
-<p>${esc(NAME)} has no MCP server of its own. Give an agent the repository through a filesystem server and point it at <code>AGENTS.md</code> and <code>public/llm.txt</code>:</p>
-<pre><code>${esc(mcp)}</code></pre>
-<p>Then check the repository against Station from the command line:</p>
-<pre><code>npx @stationprotocol/station check
-make validate</code></pre>
-</main>
-<footer class="site-footer"><div class="frame">
-<p class="res-links"><a href="${P}index.html">Site</a><a href="${P}docs/index.html">Docs</a><a href="${P}llm.txt">llm.txt</a><a href="README.md">README</a></p>
-<p class="legal">© ${YEAR} · ${esc(NAME)} · ${VERSION} · ${LICENSE}</p>
-</div></footer>
-</body>
-</html>
-`;
-}
-outputs.set("index.html", resourcePage());
+<meta http-equiv="refresh" content="0; url=public/index.html"><link rel="canonical" href="public/index.html">
+<p><a href="public/index.html">Open ${esc(NAME)}</a></p></html>
+`);
 
 // --------------------------------------------------------------------------- assets (copies)
 
